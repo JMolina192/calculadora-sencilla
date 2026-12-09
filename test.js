@@ -1,0 +1,11 @@
+const assert = require('node:assert/strict');
+const calcular = require('./script.js');
+assert.equal(calcular(5, 3, '+'), 8);
+assert.equal(calcular(5, 3, '-'), 2);
+assert.equal(calcular(5, 3, '*'), 15);
+assert.equal(calcular(6, 3, '/'), 2);
+assert.equal(calcular(-2, 0.5, '*'), -1);
+assert.throws(() => calcular(1, 0, '/'));
+assert.throws(() => calcular(NaN, 2, '+'));
+assert.throws(() => calcular(1, 2, '?'));
+console.log('8 pruebas superadas.');
